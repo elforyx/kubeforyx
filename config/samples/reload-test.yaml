@@ -1,0 +1,15 @@
+apiVersion: platform.elforyx.com/v1alpha1
+kind: Application
+metadata:
+  name: reload-test
+spec:
+  replicas: 2
+  container:
+    image: nginx:1.28
+    envFrom:
+      - configMapRef:
+          name: app-config
+      - secretRef:
+          name: app-secret
+  reload:
+    enabled: true

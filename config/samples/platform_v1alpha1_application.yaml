@@ -1,0 +1,23 @@
+apiVersion: platform.elforyx.com/v1alpha1
+kind: Application
+metadata:
+  name: orders-api
+spec:
+  replicas: 3
+  container:
+    image: nginx:1.28
+    ports:
+      - name: http
+        containerPort: 80
+      - name: http2
+        containerPort: 80
+  service:
+    ports:
+      - name: http
+        port: 8080
+        targetPort: http
+        protocol: TCP
+      - name: http2
+        port: 8080
+        targetPort: http2
+        protocol: TCP
